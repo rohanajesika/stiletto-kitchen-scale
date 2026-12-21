@@ -29,6 +29,13 @@ if (Math.abs(concentrate - 6) > 0.001 || Math.abs(batch - 30) > 0.001) {
   throw new Error(`batch maths drifted: ${concentrate} + ${alcoholGrams}`);
 }
 if (strength !== 20) throw new Error(`expected 20% concentrate, got ${strength}%`);
+// Every public note appears exactly once, at a weighable amount.
+if (notes.length !== 7 || new Set(notes.map((n) => n.name)).size !== 7) {
+  throw new Error("expected the seven public notes, each once");
+}
+for (const n of notes) {
+  if (!(n.grams >= 0.5)) throw new Error(`${n.name} is too light to weigh well`);
+}
 
 const fmt = (g: number) => g.toFixed(2);
 const weighed = notes.map((n) => `${n.name} ${fmt(n.grams)} g`).join(", ");
